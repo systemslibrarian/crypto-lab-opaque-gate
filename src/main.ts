@@ -249,13 +249,15 @@ const TERM_DEFS: Record<string, string> = {
   'HKDF-Extract': 'The “concentrate the entropy” half of HKDF (RFC 5869): maps messy input keying material to one uniform pseudorandom key that HKDF-Expand then fans out into named keys.',
   blinded_message: 'The hashed password point multiplied by a fresh random factor r. This is what crosses the wire to the server — it looks like random noise and changes every login.',
   evaluated_message: 'The blinded point after the server multiplied it by its secret OPRF key k. Still blinded, so the server learned nothing; the client will divide out r to finish.',
+  masking_nonce: 'A fresh 32-byte nonce sent inside the credential response. Together with the per-user masking_key, it derives the pad that conceals the server public key and envelope in masked_response.',
   masked_response: 'The server’s public key and the user’s envelope, XORed with a keystream derived from the per-user masking_key. Without the right password-derived randomized_password, the client cannot recover a valid response.',
   masking_key: 'A per-user key derived from randomized_password. The client re-derives it from the password on login to unmask the credential response.',
   envelope: `What the server stores per user: ${ENVELOPE_FORMAT}. The client’s long-term private key is NOT stored — it is re-derived from randomized_password every login. A wrong password fails response validation or envelope authentication.`,
   envelope_nonce: 'The random nonce inside the envelope. Combined with the auth_key it produces the HMAC tag that lets the client detect a wrong password or a tampered record.',
   keyshare: 'An ephemeral (single-use) Diffie-Hellman public key. Each side sends a fresh one per login; mixing the two ephemerals is what gives the session forward secrecy.',
-  preamble: 'The handshake transcript: a byte string committing to the context, identities, and every message sent (KE1, the credential response, the server nonce and keyshare). Both MACs are computed over its hash, so any tampering breaks authentication.',
+  preamble: 'The handshake transcript: a byte string committing to the context, identities, and every message sent (KE1, the credential response, the server nonce and keyshare). The server MAC covers H(preamble); the client MAC uses a separate key and covers H(preamble || server_mac), so the two inputs are related but not identical.',
   'server_mac': 'A MAC the server computes over the preamble hash. The client checks it to prove it is talking to the real server (not an impostor) before revealing its own MAC.',
+  'client_mac': 'A separate MAC computed with the client-direction key over H(preamble || server_mac). The server verifies it only after the client has authenticated the envelope and the server handshake MAC.',
   '3DH': 'Three Diffie-Hellman: the login mixes three DH shared secrets — ephemeral×ephemeral (forward secrecy) plus ephemeral×static and static×ephemeral (mutual authentication) — into one key schedule. Visualized at the end of a successful login.',
   session_key: 'The shared secret both sides independently arrive at after a successful 3DH handshake. Used to protect the session. With fresh randomness and erased ephemeral secrets, leaking one session key does not by itself derive another session key.',
   export_key: 'An extra key the client (only) derives from randomized_password, stable across logins. Apps can use it as application key material for client-side data that the server cannot decrypt.'
@@ -1480,6 +1482,15 @@ function createExhibit3(): HTMLElement {
       }
     });
 
+    const payloadBytes = contains.reduce((total, item) => total + (item.bytes?.byteLength ?? 0), 0);
+    if (payloadBytes > 0) {
+      const total = document.createElement('div');
+      total.className = 'msg-line msg-byte-total';
+      total.dataset.messageBytes = String(payloadBytes);
+      total.innerHTML = `<strong>Serialized payload:</strong> ${payloadBytes} bytes total across the fields above.`;
+      card.appendChild(total);
+    }
+
     const nc = document.createElement('div');
     nc.className = 'msg-notcontains';
     nc.innerHTML =
@@ -1573,6 +1584,11 @@ function createExhibit3(): HTMLElement {
             bytes: ke2.credentialResponse.evaluatedMessage
           },
           {
+            label: 'masking_nonce',
+            labelHtml: termHtml('masking_nonce') + ' <span class="grid-hint">(credential-response pad nonce)</span>',
+            bytes: ke2.credentialResponse.maskingNonce
+          },
+          {
             label: 'masked_response',
             labelHtml: termHtml('masked_response') + ' <span class="grid-hint">(pk‖envelope ⊕ pad)</span>',
             bytes: ke2.credentialResponse.maskedResponse
@@ -1593,7 +1609,7 @@ function createExhibit3(): HTMLElement {
       );
       phase = 'ke2';
       stepStatus.textContent =
-        'KE2 sent: the OPRF evaluation (still blinded), the masked credentials, the server keyshare, and a MAC proving the server knows the shared handshake secret.';
+        'KE2 sent: 259 payload bytes — the OPRF evaluation, masking nonce, masked credentials, server nonce, server keyshare, and server handshake MAC.';
       stepBtn.textContent = 'Send KE3 (client) →';
       return;
     }
@@ -1607,12 +1623,16 @@ function createExhibit3(): HTMLElement {
           clientLog,
           'to-server',
           'KE3',
-          [{ label: 'client_mac', bytes: ke3.clientMac }],
+          [{
+            label: 'client_mac',
+            labelHtml: termHtml('client_mac') + ' <span class="grid-hint">(over H(preamble ‖ server_mac))</span>',
+            bytes: ke3.clientMac
+          }],
           ['the password', 'the raw OPRF output', 'the recovered client secret key']
         );
         phase = 'ke3';
         stepStatus.textContent =
-          'Client recovered the OPRF output, derived randomized_password and its static key, authenticated the envelope (server MAC verified), and sent its own MAC. One step left: the server checks it.';
+          'Client recovered the OPRF output and static key. Envelope authentication passed; the server handshake MAC was verified as a separate check. The client then sent its own MAC for the server to verify.';
         stepBtn.textContent = 'Server verifies KE3 →';
 
         // Stash session-key material + the real 3DH trace for the final step.

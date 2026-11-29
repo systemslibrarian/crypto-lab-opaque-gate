@@ -44,7 +44,7 @@ The demo simulates both client and server in one browser. It opens with a clicka
 
 - **Validated, but not audited.** Every named intermediate and output matches the CFRG `vectors.json` for P256-SHA256 byte-for-byte (`tests/test-vectors.test.ts` — 16 checks against a Real vector plus 1 against a Fake-login vector), and the spec-derived protocol properties pass (`tests/verify.test.ts` — 12 checks). These run under `npm test` (vitest) and are enforced in CI on every push, so a regression in any derivation fails the build. That's strong evidence each derivation matches RFC 9807, but it isn't a substitute for the testing, fuzzing, constant-time review, and side-channel analysis a production deployment needs. Use a vetted PAKE library in real systems.
 - **Offline attack surface with OPRF key compromise.** If an attacker gets the server's OPRF key and credential record for a user, they can try offline password guesses. Each guess costs one OPRF evaluation plus one `stretch()` (scrypt N=2^15 here; Exhibit 4 times real guesses in your browser instead of quoting a production rate). OPAQUE's advantage is resistance to work done before compromise, not immunity afterward: the unpredictable key prevents reusable advance tables, while the password's entropy and KSF cost govern post-compromise guessing.
-- **Registration requires TLS.** OPAQUE doesn't bootstrap trust from nothing. First registration assumes the client can trust the server (via TLS). Subsequent logins are password-only. By design: RFC 9807 §3.2 states registration is the only stage requiring a server-authenticated channel with confidentiality and integrity. Real deployments may layer additional factors on top.
+- **Registration requires a server-authenticated channel with confidentiality and integrity.** OPAQUE doesn't bootstrap trust from nothing. RFC 9807 §3.2 permits physical, out-of-band, PKI-based, and other channels with those properties; authenticated TLS is one common deployment choice, not the protocol's only trust mechanism. Subsequent logins are password-only. Real deployments may layer additional factors on top.
 - **No backend in this demo.** All crypto runs client-side; both "sides" are simulated in the same browser. Real deployments need a server to store registration records, perform OPRF evaluations (server's OPRF key never leaves), enforce rate limits to slow online attacks, and possibly use an HSM to protect OPRF keys.
 - **Only the P256-SHA256 suite is validated.** The CFRG publishes vectors for ristretto255-SHA512 as well; supporting them requires generalizing this codebase across OPRF groups. The framework in `tests/test-vectors.test.ts` is ready for them.
 
@@ -113,8 +113,8 @@ where `N = r⁻¹·evaluated` (RFC 9497 §3.3.1).
 ### Component 2: Credential Envelope (RFC 9807 §4, internal mode)
 
 The client's long-term private key is _not_ encrypted — it's *derived*
-from the OPRF output. The envelope is just a MAC tag that proves the
-server hasn't tampered with the credentials.
+from the OPRF output. The envelope has two fields: a random nonce and an
+authentication tag that protects the nonce and cleartext credentials.
 
 ```
 oprf_output      = OPRF.Finalize(password, blind, evaluated)
@@ -130,9 +130,12 @@ masking_key      = HKDF-Expand(randomized_pwd, "MaskingKey", 32)
 envelope         = envelope_nonce || HMAC(auth_key, envelope_nonce || cleartext_creds)
 ```
 
-Same password → same `randomized_pwd` → same `client_sk` and same
-`envelope` MAC. Wrong password (or tampered envelope) → MAC mismatch on
-recovery. The `stretch` step (scrypt N=2^15 by default) is what makes
+An ordinary login reuses the stored envelope nonce and the same OPRF
+configuration, so the same password re-derives the same `client_sk` and
+validates the stored authentication tag. A fresh enrollment samples a fresh
+envelope nonce and can therefore derive fresh client credential material and a
+fresh tag even for the same password. Wrong password (or tampered envelope) →
+tag mismatch on recovery. The `stretch` step (scrypt N=2^15 by default) is what makes
 each guess in an offline attack expensive.
 
 Server stores: `{credential_identifier, client_public_key, masking_key, envelope, oprf_key}`.
