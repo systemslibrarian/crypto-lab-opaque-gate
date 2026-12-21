@@ -299,3 +299,14 @@ the password to the server; this teaching app simulates both sides in one browse
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **OPAQUE specification.** D. Bourdrez, H. Krawczyk, K. Lewi, C. A. Wood. The OPAQUE Augmented Password-Authenticated Key Exchange (aPAKE) Protocol. RFC 9807, 2025. [doi:10.17487/RFC9807](https://doi.org/10.17487/RFC9807). The defining protocol specification for the augmented password-authenticated key exchange.
+- **OPRF primitive.** A. Davidson, A. Faz-Hernandez, N. Sullivan, C. A. Wood. Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups. RFC 9497, 2023. [doi:10.17487/RFC9497](https://doi.org/10.17487/RFC9497). The prime-order-group OPRF specification used by OPAQUE.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

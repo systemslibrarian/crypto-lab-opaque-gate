@@ -1,0 +1,44 @@
+{
+  "checkedUtc": "2026-12-21T12:45:05.516528+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC9807",
+      "crossrefDoi": "10.17487/rfc9807",
+      "title": "The OPAQUE Augmented Password-Authenticated Key Exchange (aPAKE) Protocol",
+      "authors": [
+        "D. Bourdrez",
+        "H. Krawczyk",
+        "K. Lewi",
+        "C. A. Wood"
+      ],
+      "year": 2025,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc9807",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9807",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc9807.txt",
+      "catalogId": "CL19000",
+      "catalogRowAtCheck": 44033,
+      "citation": "D. Bourdrez, H. Krawczyk, K. Lewi, C. A. Wood. The OPAQUE Augmented Password-Authenticated Key Exchange (aPAKE) Protocol. RFC 9807, 2025."
+    },
+    {
+      "doi": "10.17487/RFC9497",
+      "crossrefDoi": "10.17487/rfc9497",
+      "title": "Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups",
+      "authors": [
+        "A. Davidson",
+        "A. Faz-Hernandez",
+        "N. Sullivan",
+        "C. A. Wood"
+      ],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc9497",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9497",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc9497.txt",
+      "catalogId": "CL18902",
+      "catalogRowAtCheck": 43935,
+      "citation": "A. Davidson, A. Faz-Hernandez, N. Sullivan, C. A. Wood. Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups. RFC 9497, 2023."
+    }
+  ]
+}

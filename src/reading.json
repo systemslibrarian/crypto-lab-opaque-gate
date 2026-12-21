@@ -1,0 +1,18 @@
+[
+  {
+    "citation": "D. Bourdrez, H. Krawczyk, K. Lewi, C. A. Wood. The OPAQUE Augmented Password-Authenticated Key Exchange (aPAKE) Protocol. RFC 9807, 2025.",
+    "doi": "10.17487/RFC9807",
+    "catalogId": "CL19000",
+    "checkedUtc": "2026-12-21",
+    "label": "OPAQUE specification",
+    "note": "The defining protocol specification for the augmented password-authenticated key exchange."
+  },
+  {
+    "citation": "A. Davidson, A. Faz-Hernandez, N. Sullivan, C. A. Wood. Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups. RFC 9497, 2023.",
+    "doi": "10.17487/RFC9497",
+    "catalogId": "CL18902",
+    "checkedUtc": "2026-12-21",
+    "label": "OPRF primitive",
+    "note": "The prime-order-group OPRF specification used by OPAQUE."
+  }
+]
