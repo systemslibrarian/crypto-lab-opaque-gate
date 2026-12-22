@@ -1,0 +1,442 @@
+{
+  "recordedAt": "2026-12-22T07:17:56.727Z",
+  "testFile": "tests/offline-guessing.test.ts",
+  "sourceSha256": "baeb3ff95c2bf472dc80f3a94269d2adb141659dbc04316470524a4292de6db3",
+  "baselineArtifactSha256": "6cba0727a5e548e8a094a6856d25e35a8d5dfd34178145b3c9c122c67b865f7e",
+  "restoredArtifactSha256": "6cba0727a5e548e8a094a6856d25e35a8d5dfd34178145b3c9c122c67b865f7e",
+  "mutations": [
+    {
+      "name": "a login that the client stops counts as a login",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "151ced6a326d210db0e96b258d2c13357d3d216f2430791f04b583278c26aa51",
+      "failedTest": "counts a password as right only when it completes a login as this user"
+    },
+    {
+      "name": "no password logs in",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "347167a0b6b2981338fd2e0d350e186e1bc7b60c5aa20635e78f66ca509c89d0",
+      "failedTest": "counts a password as right only when it completes a login as this user"
+    },
+    {
+      "name": "the login ignores the password",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "df41da675e9e770064e1218435fefc2faefacd54c9061de904d599a6e2d6527b",
+      "failedTest": "counts a password as right only when it completes a login as this user"
+    },
+    {
+      "name": "the login ignores the user name",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "487354ae842dcaffaa0a6d1e8d03f92ed212d7ea50514c14221e6d2f89ad0081",
+      "failedTest": "counts a password as right only when it completes a login as this user"
+    },
+    {
+      "name": "the login uses the public key of the user as the server key",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "b2e95bf73026dd0b589b35a72b28483243678449bcbb8804dc218e948af97609",
+      "failedTest": "counts a password as right only when it completes a login as this user"
+    },
+    {
+      "name": "the login uses the slow stretching of the exhibits",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "17f11d8c9865b6ad76d397a0a25ef2ab0b4d103b953372fb743b7745bb00625f",
+      "failedTest": "counts a password as right only when it completes a login as this user"
+    },
+    {
+      "name": "every word of the list wins",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "10aaf08a77247c530281f4481ac30aef21633fbe84286251acb7321268deb966",
+      "failedTest": "decides unusual answers as the table of rules says"
+    },
+    {
+      "name": "the result is not passed on",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "1312068685c388f596f349a2c9e2025cf5d4203b5596f8e87a2d6e7e76f286d1",
+      "failedTest": "is won by the attack with the stolen key in fresh games, and never with another key"
+    },
+    {
+      "name": "the OPRF output is changed before it is used",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "6aba0d97d12ad41bcd3b10ff13ea21bb941595d8ccd0d11ec9bee4bdf196d624",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "the user is registered with another password",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "0825a9c0629d74fd153e803deaa65d7518dcf6872510859f1d7916803eba5643",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "the user is registered with another name",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "46dfbabb1c2b4c0ba212826208418b808663a664c34c71ca0fb2f8e6c20acac9",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "the fixed envelope nonce of a test is ignored",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "251ccf6fb5f2770e9f43c7fe2717b4f91e39d42205a1b2f664d66a0ecacc4ac7",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "the user is registered with another OPRF key",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "6199a4c28ab7f36d265842520534291e1bfe98a740bb4016e76f5ce911be144e",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "the user is registered with another server key",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "7d68c8cfe62f34abfb18ab0bd95e9f3b13a981c7c8dc6840eac255f6c0ebf039",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "the registration uses the slow stretching of the exhibits",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "b291e693a428f36a11fb8676c1ef6847e0f72bd35106b8219c9f7e5ff113b7eb",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "every game has the same user name",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "46ff6038d3376f50949c9c03347d0e9a5a2678b89016caf47ea7432f3a72173a",
+      "failedTest": "makes a new user, password, OPRF key, server key and envelope nonce for every game"
+    },
+    {
+      "name": "every user has the first word",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "18a9cd0e184bad30f5b8d369888b1cdbc16b6c8fbb42fd1d4b95795f558b1644",
+      "failedTest": "makes a new user, password, OPRF key, server key and envelope nonce for every game"
+    },
+    {
+      "name": "the last word is never used",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "6990bbf047327be338af0bcf6214b8ef5ebfc7782b061abfdd2337b8c4f06bdf",
+      "failedTest": "gives every word of the list the same chance"
+    },
+    {
+      "name": "some words are more likely than others",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "e93a32c9926bbde0df172dd9f1eebb745d3ce0b14025afb062e4c0649a8e7f51",
+      "failedTest": "gives every word of the list the same chance"
+    },
+    {
+      "name": "every game has the same OPRF key",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "e061a3fea5f19058c46f5183806272654c5e5688e2ddace44708a21883d19134",
+      "failedTest": "makes a new user, password, OPRF key, server key and envelope nonce for every game"
+    },
+    {
+      "name": "every game has the same server key",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "45d6538b5cdb120076b7d6d117e1bbb0b28af50fa9fec9615a087d4db82713b4",
+      "failedTest": "makes a new user, password, OPRF key, server key and envelope nonce for every game"
+    },
+    {
+      "name": "every game has the same envelope nonce",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "ac824f52243cda0b70256e248423bd8b728b3956989c2e02abae244d6436c1bf",
+      "failedTest": "makes a new user, password, OPRF key, server key and envelope nonce for every game"
+    },
+    {
+      "name": "info() gives the password away",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "ad164957eb7b61340a9df07124306f407541c97c3b146e17fcb6ed7b4833f49a",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "one word is missing from info()",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "514cb61d525fda9554edafc96e8025a3ab9fa67d696eca7672483e0d108cda85",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "info() gives the OPRF key away in the second exercise",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "3c9aea34fb9b423eca7ce5b632d2d090d61b3b4c1867ba019cb2b8d7037c3d71",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "info() hides the OPRF key in the first exercise",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "09d60fda63ddfc29a0b471e42400aef7152765a5ce41f25fd78e65658d408c86",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "info() gives the private key of the server away",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "90fe5d99964c196f1f9322730f0c1ec30963d081cf12c54498d87ed45ce87fca",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "the record has no user name",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "e0ea86faa039933e13f25869ea4241c27d9227e8bd9f8170e5a9fa2022c1caed",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "the record has the wrong public key",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "8d99acf4433a9111f4e339c837062b28383ed25d18e78fe6e240edbba0af7ad1",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "the record has the wrong masking key",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "2f1f65a540dd2b56e82a659f7604732caffc0376f7608f2beb00be3c2b49e76a",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "the record has only the nonce of the envelope",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "86d4cda8750f06e4d2c2f39c2f877e17dd919e5069a6c6973035de6b310e097d",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "oprf() always uses the key of the user",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "fbf56d20c4dab39cb48d315874e9e3fce787f0e338e3415f6e682024a3cce02b",
+      "failedTest": "is won by the attack with the stolen key in fresh games, and never with another key"
+    },
+    {
+      "name": "oprf() evaluates the words in capitals",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "a60f8ecae6ae260cdf38fd38c8e75289cf9f3b85ad12b659c8eaf3a49cb72bb1",
+      "failedTest": "gives the OPRF outputs of RFC 9497 and of the outside tools"
+    },
+    {
+      "name": "oprf() gives the outputs in the wrong order",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "b691936c67a76c2a8e50be0a65cb3e23fda5ee85e03566d32b96eeba8aba7c19",
+      "failedTest": "gives the OPRF outputs of RFC 9497 and of the outside tools"
+    },
+    {
+      "name": "larger batches than the page says",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "acd42c24aff91a1fe255252fe312dc807728f8de8b5fa10fe1cc6a138920cd67",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "more evaluations than the page says",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "38f15ed7c969f9f5fbb82c2edc8b260ac1ac39d7167340eed96d027ca373efcc",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "more calls to info() than the page says",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "fd527c4ee6568ed965e7f95479ea9112becdb8cf4161d0d0be2feb716aa5ea48",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "longer passwords than the rules say",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "8e7dc443494d32a8c85ced6d9e0fc704c69e16ba025f5826d3e59faf14f8db50",
+      "failedTest": "pins the word list, the limits and the values that a program receives"
+    },
+    {
+      "name": "the evaluation limit is not used",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "9f1b2829928a39c170f1b6422e525738eaf0a3af5e1a1ed218b96fce185e6a0c",
+      "failedTest": "allows 8 calls to info() and 100 words in one game"
+    },
+    {
+      "name": "the limit for info() is not used",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "90abfeffb696a70457d7792d5a53ddd76e5b6d04b6de68f37d71b581eb94b9f8",
+      "failedTest": "allows 8 calls to info() and 100 words in one game"
+    },
+    {
+      "name": "evaluations are free",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "31306f2acb8fbb6a38fae7c89d273723c904d66bc13af2ae85e70df926fbf40b",
+      "failedTest": "allows 8 calls to info() and 100 words in one game"
+    },
+    {
+      "name": "a call costs one, however many words it has",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "30c9b441dbf85f50dfcc35f2d2b64cc3f8b135fb43ed536d0f14240a251174e7",
+      "failedTest": "allows 8 calls to info() and 100 words in one game"
+    },
+    {
+      "name": "info() uses up evaluations",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "052d4fbd9cc712e63fd1df7852e45cfeef1b38e34cc1fb6187cd96e1efac04f6",
+      "failedTest": "allows 8 calls to info() and 100 words in one game"
+    },
+    {
+      "name": "info() takes an argument",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "40f816130bddd828788af7dbd303e69f3f9a8b5a283d396c841ad6a2392b81ea",
+      "failedTest": "decides unusual calls as the table of rules says, and a broken rule ends the game"
+    },
+    {
+      "name": "info(None) stops the game",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "7fd12a1a3ccd26d24d3f219935c472e8d4350d92c3af1d7cc5f288f9525058b7",
+      "failedTest": "decides unusual calls as the table of rules says, and a broken rule ends the game"
+    },
+    {
+      "name": "oprf() takes any number of arguments",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "e4d351fda4a4bcde1e3c587d46d6967add46b4f5f2a51dc4b90eeda7020196c3",
+      "failedTest": "decides unusual calls as the table of rules says, and a broken rule ends the game"
+    },
+    {
+      "name": "one word in place of a list gets the wrong explanation",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "27c5ae42a2c170cae45be7896f14980d79481bd3b334d0759f73aa3ceb312395",
+      "failedTest": "names the mistake in a wrong call"
+    },
+    {
+      "name": "an empty list of words is allowed",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "79ff7b249e24a6164ca20993758c28711e7915ebf735ee49fa48864f4b93ec6f",
+      "failedTest": "decides unusual calls as the table of rules says, and a broken rule ends the game"
+    },
+    {
+      "name": "a list of any length is allowed",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "7c9d9896627643e10ea02aabdd890bae945c8c332e9f51614b765eb5d9c66148",
+      "failedTest": "names the mistake in a wrong call"
+    },
+    {
+      "name": "the words are not checked",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "08eb3e6f1ab262a532d4737cdf9c77692fa3ff683725f8cdf27aa1f1930cf869",
+      "failedTest": "decides unusual calls as the table of rules says, and a broken rule ends the game"
+    },
+    {
+      "name": "a missing key gets the wrong explanation",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "66d656c418a7d71f28c8f7e45ceaddfbad88b79ff3b3db1e38e98ba3b8160540",
+      "failedTest": "names the mistake in a wrong call"
+    },
+    {
+      "name": "a key of the wrong length gets the wrong explanation",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "fdcb51b65319183f0988ccf38ca291ccd5aed7d6cfbfdac85af76f3ff6e63894",
+      "failedTest": "names the mistake in a wrong call"
+    },
+    {
+      "name": "a key outside the range gets the wrong explanation",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "69ed99a78e0aea967be2bb0f00e789d81acb02bdd5cdc3602dc3e366773a3ced",
+      "failedTest": "names the mistake in a wrong call"
+    },
+    {
+      "name": "a list of numbers in place of the key gets the wrong explanation",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "04ea6b2158462f78afefca40fadccc6dfc230e67164e4620d4a1cede16f9697a",
+      "failedTest": "names the mistake in a wrong call"
+    },
+    {
+      "name": "bytes get no explanation",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "519eeff1d368753ae006bcab329e30416921540a43d606bf823ee30dbba8f396",
+      "failedTest": "decides unusual answers as the table of rules says"
+    },
+    {
+      "name": "an answer of any type is allowed",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "994906c7d42dacde59fdc3d4caab6d5c85e1fc88d922fb8e3aef496b25936ad3",
+      "failedTest": "decides unusual answers as the table of rules says"
+    },
+    {
+      "name": "an empty answer is allowed",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "4789ff2df6c19a9faefbcb406297a619f6b04043fcd8a9f2d8d939a8604f38af",
+      "failedTest": "decides unusual answers as the table of rules says"
+    },
+    {
+      "name": "an answer of any length is allowed",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "33e9aec63d835fe060d9d1bb2b911fd359332ce0e212215d3bb347721c3e17c6",
+      "failedTest": "decides unusual answers as the table of rules says"
+    },
+    {
+      "name": "a lucky guess looks like a recovered password",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "647d6d4b6129816c9b49e9e01d66267415a22cc1bf289cad3060face6c9cd9da",
+      "failedTest": "says in plain words what happened"
+    },
+    {
+      "name": "a text that is not on the list gets no explanation",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "eb28af44a70726ce92dc898146c2723c2cd8fee1c76d38f9b7eafa1b256a8432",
+      "failedTest": "says in plain words what happened"
+    },
+    {
+      "name": "a wrong word shows the returned word as the password",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "118cf49806166f2e83fcc1e36150c3c4f18161303cc68d617edc42c7e9c65e74",
+      "failedTest": "says in plain words what happened"
+    },
+    {
+      "name": "a text that is not on the list hides the password",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "5cb42f73c91b5bf9c12b2609d83f7fd88913749d8d2d6f3535e36cf2cbabebe0",
+      "failedTest": "says in plain words what happened"
+    },
+    {
+      "name": "the number of evaluations is wrong in the explanation",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "65be9e2d3ac692d1d44723afa6a4430cc6e95e93925da9b6e5c047c87c35b26b",
+      "failedTest": "says in plain words what happened"
+    },
+    {
+      "name": "calls are counted in place of words",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "955048903fcf54317007c74c044e475f711ce943cfae607b4a6143c8541d90ab",
+      "failedTest": "records the verdict, the password and the number of OPRF evaluations"
+    },
+    {
+      "name": "calls of info() are counted as evaluations",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "7fd079e81fbaf21ca62e90799ba9cb232d18b5a9481b55b4c7fb1f5209f6b68e",
+      "failedTest": "records the verdict, the password and the number of OPRF evaluations"
+    },
+    {
+      "name": "the record shows the wrong exercise",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "df448757ae142f2421342c40cb496e1e2f34eb7ec782b091c4e40476446b1722",
+      "failedTest": "records the verdict, the password and the number of OPRF evaluations"
+    },
+    {
+      "name": "the record shows the user name of another game",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "8c81dcef4723d79d703ff9b5ad686120c14aef0a4303ce91b5b9e7bda1e17d20",
+      "failedTest": "records the verdict, the password and the number of OPRF evaluations"
+    },
+    {
+      "name": "the record shows the answer as the password",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "651cb86753c79e8ffb4768e8b84d52deef8ae16932ce1fa5931d4276dad9aadd",
+      "failedTest": "records the verdict, the password and the number of OPRF evaluations"
+    },
+    {
+      "name": "the record shows the password as the answer",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "a74fa89722186ca4f7bf3597d094329373b41b8450e31aaddf36fdebf131410c",
+      "failedTest": "records the verdict, the password and the number of OPRF evaluations"
+    },
+    {
+      "name": "the record says that every answer logs in",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "16322ed27bfbdf902c1fe3ef70ad0b489146c4c8e366b53739be4c5aed2f68e1",
+      "failedTest": "records the verdict, the password and the number of OPRF evaluations"
+    },
+    {
+      "name": "the record says that the key was always stolen",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "7ac3fa9caed5cdd79b5e84721482fd7236a9b19bce2b63a3fbd093e4f616f48f",
+      "failedTest": "records the verdict, the password and the number of OPRF evaluations"
+    },
+    {
+      "name": "the record has the wrong number of evaluations",
+      "file": "src/challenge/offline-guessing.ts",
+      "artifactSha256": "00aac3fc8d7362558cee0ca126d6240b433aaad4db69e4737d7197fa9b322f6a",
+      "failedTest": "records the verdict, the password and the number of OPRF evaluations"
+    }
+  ],
+  "allKilled": true
+}

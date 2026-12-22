@@ -1,0 +1,624 @@
+{
+  "source": "RFC 9497 Appendix A.3.1 (OPRF with P-256 and SHA-256) and RFC 9807 Appendix C.1.5 and C.1.6 (OPAQUE with P256-SHA256 and no stretching), copied from the published texts. The game holds invented values. Its three secrets are SHA-256 hashes of fixed labels.",
+  "computed_with": "Game: OPRF outputs and the client key from Cloudflare voprf-ts 1.0.0 with its SJCL group code. HKDF and HMAC from Python's hashlib and hmac, every value compared with the OpenSSL 3.0.13 command line. Public keys from the Python package cryptography. The same script reproduced every published value above first. Nothing was copied from this lab's code or from the kit. The table of rules was written by hand from the game contract.",
+  "rfc9497": {
+    "section": "A.3.1",
+    "key": "159749d750713afe245d2d39ccfaae8381c53ce92d098a9375ee70739c7ac0bf",
+    "vectors": [
+      {
+        "input": "00",
+        "output": "a0b34de5fa4c5b6da07e72af73cc507cceeb48981b97b7285fc375345fe495dd"
+      },
+      {
+        "input": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "output": "c748ca6dd327f0ce85f4ae3a8cd6d4d5390bbb804c9e12dcf94f853fece3dcce"
+      }
+    ]
+  },
+  "rfc9807": [
+    {
+      "section": "C.1.5",
+      "password": "CorrectHorseBatteryStaple",
+      "oprf_seed": "62f60b286d20ce4fd1d64809b0021dad6ed5d52a2c8cf27ae6582543a0a8dce2",
+      "credential_identifier": "31323334",
+      "oprf_key": "2dfb5cb9aa1476093be74ca0d43e5b02862a05f5d6972614d7433acdc66f7f31",
+      "server_public_key": "035f40ff9cf88aa1f5cd4fe5fd3da9ea65a4923a5594f84fd9f2092d6067784874",
+      "envelope_nonce": "a921f2a014513bd8a90e477a629794e89fec12d12206dde662ebdcf65670e51f",
+      "randomized_password": "06be0a1a51d56557a3adad57ba29c5510565dcd8b5078fa319151b9382258fb0",
+      "client_public_key": "03b218507d978c3db570ca994aaf36695a731ddb2db272c817f79746fc37ae5214",
+      "server_identity": "",
+      "client_identity": "",
+      "masking_key": "7f0ed53532d3ae8e505ecc70d42d2b814b6b0e48156def71ea029148b2803aaf",
+      "envelope": "a921f2a014513bd8a90e477a629794e89fec12d12206dde662ebdcf65670e51fad30bbcfc1f8eda0211553ab9aaf26345ad59a128e80188f035fe4924fad67b8",
+      "oprf_output": "721cd660b5739ae9cb0d606935cbdb676ed9cedd62291e92b4ba78bcb19cd19f"
+    },
+    {
+      "section": "C.1.6",
+      "password": "CorrectHorseBatteryStaple",
+      "oprf_seed": "62f60b286d20ce4fd1d64809b0021dad6ed5d52a2c8cf27ae6582543a0a8dce2",
+      "credential_identifier": "31323334",
+      "oprf_key": "2dfb5cb9aa1476093be74ca0d43e5b02862a05f5d6972614d7433acdc66f7f31",
+      "server_public_key": "035f40ff9cf88aa1f5cd4fe5fd3da9ea65a4923a5594f84fd9f2092d6067784874",
+      "envelope_nonce": "a921f2a014513bd8a90e477a629794e89fec12d12206dde662ebdcf65670e51f",
+      "randomized_password": "06be0a1a51d56557a3adad57ba29c5510565dcd8b5078fa319151b9382258fb0",
+      "client_public_key": "03b218507d978c3db570ca994aaf36695a731ddb2db272c817f79746fc37ae5214",
+      "server_identity": "bob",
+      "client_identity": "alice",
+      "masking_key": "7f0ed53532d3ae8e505ecc70d42d2b814b6b0e48156def71ea029148b2803aaf",
+      "envelope": "a921f2a014513bd8a90e477a629794e89fec12d12206dde662ebdcf65670e51f4d7773a36a208a866301dbb2858e40dc5638017527cf91aef32d3848eebe0971",
+      "oprf_output": "721cd660b5739ae9cb0d606935cbdb676ed9cedd62291e92b4ba78bcb19cd19f"
+    }
+  ],
+  "game": {
+    "username": "patron-a1b2c3",
+    "password": "shelfmark41",
+    "oprf_key": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43",
+    "server_private_key": "d5cf1c9167b897d5b43c1c22e9276df5f167eed8843010676a50e69b983a548b",
+    "server_public_key": "034cb15df5651e72c619e495330125b1d6f5da6453531a0cd75ad5de68897bd0cc",
+    "envelope_nonce": "fb45e218a200de4b29d9d4e7e78f7195b8bd174105f7185985c891f5825aa29a",
+    "randomized_password": "dfb995a4e724c2c8a7a57c1dd9a0523b6ab37da03c64554a4bd35575c7a5551a",
+    "client_public_key": "033013808cd849f523d04920f07dea04c8b0e032ddf2741b993cbe75c2d48e600b",
+    "masking_key": "50cb2fcd66e9bccb09ba751ebb51d414f15ae912896b7971ac8e454ab7bb5da1",
+    "envelope": "fb45e218a200de4b29d9d4e7e78f7195b8bd174105f7185985c891f5825aa29a2b8a642e5e428953cc794fa26e82ff3e519405859f59e719d831b5b0997686e1",
+    "oprf_outputs": {
+      "shelfmark41": "a087d4f1b6851b7247aae0c2181ff8b88ddb11562cbe8534286b189f87041706",
+      "library2026": "7a8c5e09aae2d9fc39b3c23f5621aab0e8cf8eda2bf8784ae6691a0af7a46899",
+      "tenthpage10": "59fb3558ba147d97c32b5475d132d0fe5a63d7208da781a0de775feb6dd910ab",
+      "\u00e9cole": "6e67a583e5665ab23c6722f9f03bed7be36b9d0309a5f1cc0a8a23a9f6ceb524",
+      "\ud83d\udcda": "6f61200a0429e42a50cf20f8d06de624c8dacad72f39d9676629ddb20293aacf",
+      "\ufffd": "add0fa45be356e3b13cadd1cdad90f684e872643ea83b1e946c106ea5c49ecae",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": "1f727dd3d6dbd1e3483deb3dd0811a0ff2e7228e50bf70e990f6f53f1916dbe7"
+    },
+    "other_key": "0faa10df7ac7afff811559d37eb0623989b8fdb6a24c43e43b6dcbbdc1a7efe3",
+    "other_key_output": "120505e832043218b0d6b5ed11919848bd5e2915590898dcd92fccb8b7116f35"
+  },
+  "rules": {
+    "answers": [
+      {
+        "case": "the right password",
+        "answer": "shelfmark41",
+        "title": "Password recovered"
+      },
+      {
+        "case": "another word of the list",
+        "answer": "library2026",
+        "title": "Wrong password"
+      },
+      {
+        "case": "the last word of the list",
+        "answer": "tenthpage10",
+        "title": "Wrong password"
+      },
+      {
+        "case": "a text that is not on the list",
+        "answer": "not found",
+        "title": "This text is not on the word list"
+      },
+      {
+        "case": "the right password in capitals",
+        "answer": "SHELFMARK41",
+        "title": "This text is not on the word list"
+      },
+      {
+        "case": "a space after the right password",
+        "answer": "shelfmark41 ",
+        "title": "This text is not on the word list"
+      },
+      {
+        "case": "a line break after the right password",
+        "answer": "shelfmark41\n",
+        "title": "This text is not on the word list"
+      },
+      {
+        "case": "the user name",
+        "answer": "patron-a1b2c3",
+        "title": "This text is not on the word list"
+      },
+      {
+        "case": "one zero character",
+        "answer": "\u0000",
+        "title": "This text is not on the word list"
+      },
+      {
+        "case": "a letter with an accent",
+        "answer": "\u00e9cole",
+        "title": "This text is not on the word list"
+      },
+      {
+        "case": "half of a two-part character",
+        "answer": "\ud83d",
+        "title": "This text is not on the word list"
+      },
+      {
+        "case": "64 characters",
+        "answer": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "title": "This text is not on the word list"
+      },
+      {
+        "case": "32 emojis, which count as 64 characters",
+        "answer": "\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda",
+        "title": "This text is not on the word list"
+      },
+      {
+        "case": "33 emojis, which count as 66 characters",
+        "answer": "\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda\ud83d\udcda",
+        "title": null
+      },
+      {
+        "case": "65 characters",
+        "answer": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "title": null
+      },
+      {
+        "case": "an empty text",
+        "answer": "",
+        "title": null
+      },
+      {
+        "case": "the right password as bytes",
+        "answer": {
+          "__bytes__": "7368656c666d61726b3431"
+        },
+        "title": null
+      },
+      {
+        "case": "None",
+        "answer": null,
+        "title": null
+      },
+      {
+        "case": "a number",
+        "answer": 7,
+        "title": null
+      },
+      {
+        "case": "True",
+        "answer": true,
+        "title": null
+      },
+      {
+        "case": "a list with the right password",
+        "answer": [
+          "shelfmark41"
+        ],
+        "title": null
+      },
+      {
+        "case": "a dictionary with the right password",
+        "answer": {
+          "password": "shelfmark41"
+        },
+        "title": null
+      }
+    ],
+    "calls": [
+      {
+        "method": "info",
+        "arguments": [],
+        "answered": true
+      },
+      {
+        "method": "info",
+        "arguments": [
+          null
+        ],
+        "answered": true
+      },
+      {
+        "method": "info",
+        "arguments": [
+          []
+        ],
+        "answered": true
+      },
+      {
+        "method": "info",
+        "arguments": [
+          0
+        ],
+        "answered": false
+      },
+      {
+        "method": "info",
+        "arguments": [
+          ""
+        ],
+        "answered": false
+      },
+      {
+        "method": "info",
+        "arguments": [
+          "words"
+        ],
+        "answered": false
+      },
+      {
+        "method": "info",
+        "arguments": [
+          null,
+          null
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": true
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          [
+            {
+              "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+            },
+            [
+              "shelfmark41"
+            ]
+          ]
+        ],
+        "answered": true
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          [
+            "shelfmark41",
+            "shelfmark41"
+          ]
+        ],
+        "answered": true
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          [
+            "\u00e9cole",
+            "\ud83d\udcda",
+            "\ud83d",
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ]
+        ],
+        "answered": true
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632550"
+          },
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": true
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0000000000000000000000000000000000000000000000000000000000000001"
+          },
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": true
+      },
+      {
+        "method": "oprf",
+        "arguments": [],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          }
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          "shelfmark41"
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          [
+            "shelfmark41"
+          ],
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          }
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          null
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          {
+            "words": [
+              "shelfmark41"
+            ]
+          }
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          [
+            "shelfmark41"
+          ],
+          1
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          []
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          [
+            ""
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          [
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          [
+            "shelfmark41",
+            7
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          [
+            "shelfmark41",
+            null
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43"
+          },
+          [
+            {
+              "__bytes__": "7368656c666d61726b3431"
+            }
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          null,
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e"
+          },
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e4300"
+          },
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": ""
+          },
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          "0652c9e406ff27a7f064df20a1d171c9a123f243ca4f8810d3137f90c3aa3e43",
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          [
+            6,
+            82,
+            201,
+            228,
+            6,
+            255,
+            39,
+            167,
+            240,
+            100,
+            223,
+            32,
+            161,
+            209,
+            113,
+            201,
+            161,
+            35,
+            242,
+            67,
+            202,
+            79,
+            136,
+            16,
+            211,
+            19,
+            127,
+            144,
+            195,
+            170,
+            62,
+            67
+          ],
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          7,
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551"
+          },
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": false
+      },
+      {
+        "method": "oprf",
+        "arguments": [
+          {
+            "__bytes__": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          [
+            "shelfmark41"
+          ]
+        ],
+        "answered": false
+      }
+    ]
+  }
+}

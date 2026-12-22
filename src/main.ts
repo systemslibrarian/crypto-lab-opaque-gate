@@ -45,6 +45,7 @@ import {
   ServerState,
   ThreeDHTrace
 } from './ake';
+import { mountOpaqueChallenge } from './student-challenge';
 
 // ============================================================
 // Utility Functions
@@ -2136,6 +2137,12 @@ function initApp() {
     updateThemeToggle(next);
   };
   header.appendChild(themeToggle);
+  header.insertAdjacentHTML(
+    'afterend',
+    `<aside class="challenge-callout" aria-label="Student challenge">
+      <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+    </aside>`
+  );
 
   // Exhibit 3 registers first in the DOM-independent sense, but visual order is
   // 1..5. Exhibits 1 and 4 subscribe to the shared session, so registering in
@@ -2164,6 +2171,24 @@ function initApp() {
     <p>"Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God."
     — 1 Corinthians 10:31</p>
   `;
+
+  openChallenge();
+}
+
+/** Mount the student Challenge after the exhibits, so that links to it land at the right place. */
+function openChallenge(): void {
+  const challenge = document.getElementById('challenge');
+  if (!challenge) return;
+  mountOpaqueChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openOldLinks();
+  window.addEventListener('hashchange', openOldLinks);
 }
 
 document.addEventListener('DOMContentLoaded', initApp);

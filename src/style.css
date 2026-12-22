@@ -1586,6 +1586,50 @@ a.map-link:focus-visible {
   }
 }
 
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+#app > .challenge-callout {
+  margin: 0 0.5rem 1.5rem;
+  padding: 0.8rem 1.05rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+#app > .challenge-callout a { color: var(--color-accent); font-weight: 700; text-underline-offset: 0.18em; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--color-accent);
+  --student-accent-hover: var(--color-accent-secondary);
+  --student-accent-ink: var(--color-bg-secondary);
+  --student-bg: var(--color-bg);
+  --student-bg-raised: var(--color-bg-secondary);
+  --student-surface: var(--color-bg-secondary);
+  --student-surface-2: color-mix(in srgb, var(--color-accent) 6%, var(--color-bg-secondary));
+  --student-surface-3: color-mix(in srgb, var(--color-accent) 12%, var(--color-bg-secondary));
+  --student-border: var(--color-border);
+  --student-border-strong: var(--color-border-control);
+  --student-text: var(--color-text);
+  --student-text-dim: var(--color-text);
+  --student-text-muted: var(--color-text-secondary);
+  --student-neutral: var(--color-text);
+  --student-neutral-bg: color-mix(in srgb, var(--color-accent) 6%, var(--color-bg-secondary));
+  --student-ok: var(--color-success);
+  --student-ok-bg: color-mix(in srgb, var(--color-success) 12%, var(--color-bg-secondary));
+  --student-ok-ink: var(--color-text);
+  --student-warning: var(--color-amber);
+  --student-warning-bg: color-mix(in srgb, var(--color-amber) 12%, var(--color-bg-secondary));
+  --student-alarm: var(--color-error);
+  --student-alarm-bg: color-mix(in srgb, var(--color-error) 12%, var(--color-bg-secondary));
+  --student-alarm-ink: var(--color-text);
+  --student-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 0 auto 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  scroll-margin-top: 5rem;
+}
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

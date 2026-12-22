@@ -6,6 +6,8 @@ A browser-based educational demo of **OPAQUE** (RFC 9807, July 2025) — an Augm
 
 It opens with a one-screen **map of the whole protocol** (`password → OPRF output → randomized_password → envelope → keys → 3DH → session`, each stage clickable to jump to the exhibit that runs it) so a newcomer meets the three stacked primitives in dependency order before diving into any one of them.
 
+In the **Challenge**, students write an offline dictionary attack on a stolen OPAQUE record in Python. In the first exercise the user's OPRF key was stolen too. In the second exercise it was not, and only a blind guess is left.
+
 It is a practically relevant password-authentication design for reducing the value of password databases after compromise:
 
 - **Registration**: Client derives credentials from the password-assisted OPRF and authenticates them with an HMAC. In internal mode, the server stores an envelope containing only a nonce and HMAC tag, plus the OPRF evaluation key and client's public key. Zero password bytes and no envelope ciphertext.
@@ -213,6 +215,48 @@ The demo opens with a **Start Here** map of the whole protocol — `password →
 
 5. **Published and Adjacent Systems**: RFC 9807, WhatsApp, Cloudflare, Apple, and 1Password are labeled according to what their public material actually establishes. The exhibit then applies OPAQUE's security properties and residual offline-guessing risk to library patron privacy.
 
+After the exhibits comes the **Challenge**: write Attack 2 of Exhibit 4 yourself in Python, measure how often it works over fresh games, and find out what changes when the OPRF key was not stolen.
+
+## Challenge: Find a Password in a Stolen Record
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-opaque-gate/#challenge) lets
+students write and run Python in the page. It has two exercises, both at advanced level.
+
+| Exercise | What the program receives | What it must return |
+| --- | --- | --- |
+| With the OPRF key | the user's record (user name, public key, masking key, envelope, OPRF key), the server's public key and the word list | the user's password as text |
+| Without the OPRF key | the same values, but the OPRF key is missing (`None`) | the user's password as text |
+
+Every game registers a new invented user with the lab's own `register()`. The password is one of the 50
+words in [`python/wordlist.txt`](python/wordlist.txt), and each word is equally likely. A game is won only
+when the returned password logs in as this user: the lab's own client and server run one complete
+login (KE1, KE2, KE3) with it.
+
+The Python in the page has no P-256, so the program asks `oracle.oprf(key, words)` for the OPRF outputs. This
+helper only does the arithmetic with the key that the program sends. It is not the server, and it does not know
+the user's key. One call takes up to 50 words, and one game allows 100 words in total. The page counts
+them. The game uses no key stretching (`stretchIdentity`, as the RFC 9807 test vectors do), because 50
+guesses with scrypt would not fit into the 4 seconds of one game.
+
+The page counts wins over 10 to 100 fresh games and shows the success rate with a 95%
+interval. Predicted results, which the browser tests check:
+
+- With the OPRF key, the worked solution wins every game and needs 50 OPRF evaluations.
+- The same program with a random key in place of the stolen key wins none, because no word fits the record.
+- Without the OPRF key, the best possible program guesses one word. It wins 1 game out of 50 on average, 2%.
+- The starters win none.
+
+An exception, a wrong return type or a timeout stops the run as an error and is never counted as
+a win. The result is about this lab's server and its word list. It does not say how safe a real
+password is.
+
+The rules of the game are in `src/challenge/offline-guessing.ts`. Python runs in the browser with
+Pyodide, which is served from this site and is loaded only when you first run a program.
+
+**Python kit.** The panel links to `opaque-gate-python-kit.zip`, which plays the same games on your
+own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
+
 ## No Math.random()
 
 All randomness uses `crypto.getRandomValues()`. No `Math.random()` anywhere in the codebase.
@@ -228,11 +272,27 @@ grep -r "Math.random" src/
 npm install
 npm run build        # TypeScript strict, zero errors
 npm run dev          # Local development server
-npm test             # RFC 9807 KATs + protocol properties (vitest)
-npm run test:a11y    # axe-core WCAG A/AA gate (Playwright)
+npm test             # Python kit tests, then RFC 9807 KATs, protocol properties and Challenge rules (vitest)
+npm run test:a11y    # all browser tests: axe-core WCAG A/AA gate, claims and Challenge (Playwright)
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
 
 The built output is in `dist/` — ready to deploy to GitHub Pages.
+
+- **36 unit tests**, 13 of them for the Challenge.
+- **17 tests for the Python kit**, which has its own separate Python version of the OPRF and of the
+  record.
+- **23 browser tests**. They run real Python in the page, and they check the panel after a finished
+  run and after an error for accessibility problems.
+- **72 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one
+  changes the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+
+`python/fixtures/offline-guessing.json` holds the outputs, records and verdicts that the page and the kit
+must both reproduce. It contains published values from RFC 9497 and RFC 9807. The example game was made
+with another OPRF library and the OpenSSL command line, not with this lab's code. A table of unusual
+calls and answers, written by hand from the rules, makes sure that the page and the kit decide them
+alike.
 
 ## Code Architecture
 
@@ -245,12 +305,17 @@ src/
   ake.ts           — RFC 9807 §6 KE1 / KE2 / KE3, masked credential
                      response, full key schedule
   main.ts          — UI: five interactive exhibits
+  student-challenge.ts          — text and settings of the Challenge panel
+  challenge/offline-guessing.ts — the Challenge game and its win rule
   style.css        — Dark theme, responsive, accessible
 
 tests/                        (run by `npm test`, never shipped in the bundle)
   verify.test.ts       — protocol-property tests (round-trip, tampering, FS)
   test-vectors.test.ts — RFC 9807 §C P256-SHA256 vector validation
                          (Real + Fake-login)
+  offline-guessing.test.ts — rules, limits and verdicts of the Challenge
+
+python/                       (the take-home Python kit, with its own tests)
 ```
 
 ## Security Considerations
