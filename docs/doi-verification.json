@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T12:45:05.516528+00:00",
+  "checkedUtc": "2026-12-22T01:48:05.854687+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -39,6 +39,84 @@
       "catalogId": "CL18902",
       "catalogRowAtCheck": 43935,
       "citation": "A. Davidson, A. Faz-Hernandez, N. Sullivan, C. A. Wood. Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups. RFC 9497, 2023."
+    },
+    {
+      "doi": "10.17487/RFC5869",
+      "crossrefDoi": "10.17487/rfc5869",
+      "title": "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+      "authors": [
+        "H. Krawczyk",
+        "P. Eronen"
+      ],
+      "editors": [],
+      "year": 2010,
+      "publisher": "RFC Editor",
+      "citation": "H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc5869",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5869",
+      "catalogId": "CL18604",
+      "checkedUtc": "2026-12-22T01:48:05.854352+00:00",
+      "catalogRowAtCheck": 43637,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.17487/RFC2104",
+      "crossrefDoi": "10.17487/rfc2104",
+      "title": "HMAC: Keyed-Hashing for Message Authentication",
+      "authors": [
+        "H. Krawczyk",
+        "M. Bellare",
+        "R. Canetti"
+      ],
+      "editors": [],
+      "year": 1997,
+      "publisher": "RFC Editor",
+      "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc2104",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC2104",
+      "catalogId": "CL20103",
+      "checkedUtc": "2026-12-22T01:48:05.854679+00:00",
+      "catalogRowAtCheck": 44903,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:48:05.854685+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.17487/RFC9807",
+        "catalogId": "CL19000",
+        "catalogRowAtCheck": 44033,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Current Master Catalog DOI matched to the separately verified published edition; catalog/preprint byte equivalence is not inferred.",
+        "selectionReason": "The defining protocol specification for the augmented password-authenticated key exchange."
+      },
+      {
+        "doi": "10.17487/RFC9497",
+        "catalogId": "CL18902",
+        "catalogRowAtCheck": 43935,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The prime-order-group OPRF specification used by OPAQUE."
+      },
+      {
+        "doi": "10.17487/RFC5869",
+        "catalogId": "CL18604",
+        "catalogRowAtCheck": 43637,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The extract-and-expand KDF specification for the OPAQUE key schedule. RFC 9807 separately defines the exact labels, contexts and protocol composition used around it."
+      },
+      {
+        "doi": "10.17487/RFC2104",
+        "catalogId": "CL20103",
+        "catalogRowAtCheck": 44903,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The HMAC construction underlying envelope authentication and keyed authentication calculations. The OPAQUE profile chooses its hash and encodings; the historical examples in this RFC do not replace that profile."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four current catalog work selection for secure protocol components and original cipher/signature constructions. Normative component scopes and distinct editions explicit; no attack development, hardness assessment or scientific acceptance changes."
 }

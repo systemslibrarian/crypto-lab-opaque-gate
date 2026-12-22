@@ -306,6 +306,8 @@ the password to the server; this teaching app simulates both sides in one browse
 
 - **OPAQUE specification.** D. Bourdrez, H. Krawczyk, K. Lewi, C. A. Wood. The OPAQUE Augmented Password-Authenticated Key Exchange (aPAKE) Protocol. RFC 9807, 2025. [doi:10.17487/RFC9807](https://doi.org/10.17487/RFC9807). The defining protocol specification for the augmented password-authenticated key exchange.
 - **OPRF primitive.** A. Davidson, A. Faz-Hernandez, N. Sullivan, C. A. Wood. Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups. RFC 9497, 2023. [doi:10.17487/RFC9497](https://doi.org/10.17487/RFC9497). The prime-order-group OPRF specification used by OPAQUE.
+- **HKDF for the teaching KEM–DEM wrapper.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand KDF specification for the OPAQUE key schedule. RFC 9807 separately defines the exact labels, contexts and protocol composition used around it.
+- **HMAC authentication construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The HMAC construction underlying envelope authentication and keyed authentication calculations. The OPAQUE profile chooses its hash and encodings; the historical examples in this RFC do not replace that profile.
 
 <!-- END GENERATED FURTHER READING -->
 

@@ -14,5 +14,21 @@
     "checkedUtc": "2026-12-21",
     "label": "OPRF primitive",
     "note": "The prime-order-group OPRF specification used by OPAQUE."
+  },
+  {
+    "label": "HKDF for the teaching KEM–DEM wrapper",
+    "citation": "H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010.",
+    "doi": "10.17487/RFC5869",
+    "catalogId": "CL18604",
+    "checkedUtc": "2026-12-22",
+    "note": "The extract-and-expand KDF specification for the OPAQUE key schedule. RFC 9807 separately defines the exact labels, contexts and protocol composition used around it."
+  },
+  {
+    "label": "HMAC authentication construction",
+    "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997.",
+    "doi": "10.17487/RFC2104",
+    "catalogId": "CL20103",
+    "checkedUtc": "2026-12-22",
+    "note": "The HMAC construction underlying envelope authentication and keyed authentication calculations. The OPAQUE profile chooses its hash and encodings; the historical examples in this RFC do not replace that profile."
   }
 ]
