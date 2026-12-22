@@ -1597,6 +1597,8 @@ a.map-link:focus-visible {
 #app > .challenge-callout a { color: var(--color-accent); font-weight: 700; text-underline-offset: 0.18em; }
 #challenge {
   /* The shared panel reads these names. They point at this lab's own colours. */
+  /* The shared stylesheet draws the frames of the two badges with --accent, which this lab does not define. */
+  --accent: var(--color-accent);
   --student-accent: var(--color-accent);
   --student-accent-hover: var(--color-accent-secondary);
   --student-accent-ink: var(--color-bg-secondary);
