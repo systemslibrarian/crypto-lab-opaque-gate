@@ -547,6 +547,7 @@ function createProtocolMap(): HTMLElement {
 
 function createExhibit1(): HTMLElement {
   const exhibit = createContainer('Exhibit 1: Why Current Password Auth Is Broken');
+  exhibit.id = 'exhibit-storage';
 
   const description = document.createElement('p');
   description.innerHTML = `
@@ -1870,6 +1871,7 @@ async function attackServerImpersonation(
 
 function createExhibit4(): HTMLElement {
   const exhibit = createContainer('Exhibit 4: Server Database Breach');
+  exhibit.id = 'exhibit-breach';
 
   const intro = document.createElement('p');
   intro.innerHTML =
@@ -2038,6 +2040,7 @@ function createExhibit4(): HTMLElement {
 
 function createExhibit5(): HTMLElement {
   const exhibit = createContainer('Exhibit 5: Published & Adjacent Systems');
+  exhibit.id = 'exhibit-systems';
 
   const deployments = document.createElement('div');
   deployments.className = 'deployments';
@@ -2099,8 +2102,7 @@ function createExhibit5(): HTMLElement {
 function initApp() {
   const header = document.getElementById('app-header');
   const main = document.getElementById('main-content');
-  const footer = document.getElementById('app-footer');
-  if (!header || !main || !footer) return;
+  if (!header || !main) return;
 
   header.classList.add('cl-hero');
 
@@ -2162,12 +2164,35 @@ function initApp() {
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   }
 
-  footer.innerHTML = `
-    <p>"Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God."
-    — 1 Corinthians 10:31</p>
-  `;
-
   openChallenge();
+  wireExhibitStrip();
+}
+
+/**
+ * The exhibit strip in index.html links to every exhibit and to the Challenge. The exhibits did not exist yet when
+ * the browser read a link such as #exhibit-breach, so go to the exhibit now; and mark the link of the part being read.
+ */
+function wireExhibitStrip(): void {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav.exhibit-strip a.exhibit-strip-item'));
+  const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+  const linked = targets.find(target => target && target.id !== 'challenge' && `#${target.id}` === location.hash);
+  linked?.scrollIntoView({ block: 'start' });
+
+  const markCurrent = (): void => {
+    // A part is current from the moment its top reaches the line just under the sticky top bar. Above the first
+    // exhibit, where the strip itself is in view, the mark stays on the part that was read last.
+    let current = -1;
+    targets.forEach((target, i) => {
+      if (target && target.getBoundingClientRect().top <= 100) current = i;
+    });
+    if (current < 0) return;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  markCurrent();
+  window.addEventListener('scroll', markCurrent, { passive: true });
 }
 
 /** Mount the student Challenge after the exhibits, so that links to it land at the right place. */
