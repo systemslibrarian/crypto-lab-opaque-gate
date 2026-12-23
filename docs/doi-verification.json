@@ -111,7 +111,7 @@
       "citation": "P. Oechslin. Making a Faster Cryptanalytic Time-Memory Trade-Off. Advances in Cryptology – CRYPTO 2003, pp. 617–630, Springer, 2003.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-45146-4_36",
-      "catalogIdentityStatus": "Exact DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this DOI, so the note claims only what the title states."
+      "catalogIdentityStatus": "Exact DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this DOI; the note was checked against the abstract of OpenAlex work W2612158770, the same paper (same title, author and year) recorded without a DOI."
     },
     {
       "doi": "10.1109/sp.2012.49",

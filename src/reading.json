@@ -29,7 +29,7 @@
     "doi": "10.1007/978-3-540-45146-4_36",
     "catalogId": "CL16193",
     "checkedUtc": "2026-12-23",
-    "note": "A faster form of the time-memory trade-off, in which an attacker spends the work once on tables and then inverts a one-way function with much less work per target; Attack 3 of Exhibit 4 shows why such a table does not carry over between OPAQUE users with different OPRF keys, and why none can be built before a key is stolen."
+    "note": "Improves Hellman’s time-memory trade-off, in which data precomputed once makes later cryptanalysis fast: with 1.4 GB of tables it cracks 99.9% of alphanumerical Windows password hashes in 13.6 seconds; Attack 3 of Exhibit 4 shows why such a table does not carry over between OPAQUE users with different OPRF keys, and why none can be built before a key is stolen."
   },
   {
     "label": "Offline and online guessing of real passwords",
