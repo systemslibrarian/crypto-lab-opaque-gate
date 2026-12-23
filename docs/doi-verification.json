@@ -78,6 +78,74 @@
       "checkedUtc": "2026-12-22T01:48:05.854679+00:00",
       "catalogRowAtCheck": 44903,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1007/978-3-319-78372-7_15",
+      "title": "OPAQUE: An Asymmetric PAKE Protocol Secure Against Pre-computation Attacks",
+      "authors": [
+        "Stanisław Jarecki",
+        "Hugo Krawczyk",
+        "Jiayu Xu"
+      ],
+      "year": 2018,
+      "venue": "Advances in Cryptology – EUROCRYPT 2018",
+      "publisher": "Springer",
+      "pages": "456-486",
+      "catalogId": "CL262",
+      "citation": "S. Jarecki, H. Krawczyk, J. Xu. OPAQUE: An Asymmetric PAKE Protocol Secure Against Pre-computation Attacks. Advances in Cryptology – EUROCRYPT 2018, pp. 456–486, Springer, 2018.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-78372-7_15",
+      "catalogIdentityStatus": "Title, year and first author matched the Master Catalog row, which holds the ePrint version (2018/163, no DOI); the published EUROCRYPT 2018 DOI is cited instead. OpenAlex has no abstract for this DOI, so the note claims only what the title and RFC 9807 state."
+    },
+    {
+      "doi": "10.1007/978-3-540-45146-4_36",
+      "title": "Making a Faster Cryptanalytic Time-Memory Trade-Off",
+      "authors": [
+        "Philippe Oechslin"
+      ],
+      "year": 2003,
+      "venue": "Advances in Cryptology – CRYPTO 2003",
+      "publisher": "Springer",
+      "pages": "617-630",
+      "catalogId": "CL16193",
+      "citation": "P. Oechslin. Making a Faster Cryptanalytic Time-Memory Trade-Off. Advances in Cryptology – CRYPTO 2003, pp. 617–630, Springer, 2003.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-45146-4_36",
+      "catalogIdentityStatus": "Exact DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this DOI, so the note claims only what the title states."
+    },
+    {
+      "doi": "10.1109/sp.2012.49",
+      "title": "The Science of Guessing: Analyzing an Anonymized Corpus of 70 Million Passwords",
+      "authors": [
+        "Joseph Bonneau"
+      ],
+      "year": 2012,
+      "venue": "2012 IEEE Symposium on Security and Privacy",
+      "publisher": "IEEE",
+      "pages": "538-552",
+      "catalogId": "CL18470",
+      "citation": "J. Bonneau. The Science of Guessing: Analyzing an Anonymized Corpus of 70 Million Passwords. 2012 IEEE Symposium on Security and Privacy, pp. 538–552, IEEE, 2012.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2012.49",
+      "catalogIdentityStatus": "Exact DOI, title and year matched the Master Catalog row, which lists no authors; OpenAlex gives the single author. The note was checked against the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1145/3460120.3484563",
+      "title": "PARASITE: PAssword Recovery Attack against Srp Implementations in ThE wild",
+      "authors": [
+        "Daniel De Almeida Braga",
+        "Pierre-Alain Fouque",
+        "Mohamed Sabt"
+      ],
+      "year": 2021,
+      "venue": "Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security",
+      "publisher": "ACM",
+      "pages": "2497-2512",
+      "catalogId": "CL3089",
+      "citation": "D. De Almeida Braga, P.-A. Fouque, M. Sabt. PARASITE: PAssword Recovery Attack against Srp Implementations in ThE wild. Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security (CCS ’21), pp. 2497–2512, ACM, 2021.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3460120.3484563",
+      "catalogIdentityStatus": "Exact DOI, title, year and first author matched the Master Catalog row. The note was checked against the OpenAlex abstract."
     }
   ],
   "catalogSelection": {

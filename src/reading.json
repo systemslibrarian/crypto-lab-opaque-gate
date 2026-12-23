@@ -1,5 +1,13 @@
 [
   {
+    "label": "Original OPAQUE paper",
+    "citation": "S. Jarecki, H. Krawczyk, J. Xu. OPAQUE: An Asymmetric PAKE Protocol Secure Against Pre-computation Attacks. Advances in Cryptology – EUROCRYPT 2018, pp. 456–486, Springer, 2018.",
+    "doi": "10.1007/978-3-319-78372-7_15",
+    "catalogId": "CL262",
+    "checkedUtc": "2026-12-23",
+    "note": "The paper behind RFC 9807: it introduces OPAQUE as an asymmetric PAKE secure against pre-computation attacks, the property that Exhibit 1 describes and Attack 3 of Exhibit 4 tests with the per-user OPRF key."
+  },
+  {
     "citation": "D. Bourdrez, H. Krawczyk, K. Lewi, C. A. Wood. The OPAQUE Augmented Password-Authenticated Key Exchange (aPAKE) Protocol. RFC 9807, 2025.",
     "doi": "10.17487/RFC9807",
     "catalogId": "CL19000",
@@ -14,6 +22,30 @@
     "checkedUtc": "2026-12-21",
     "label": "OPRF primitive",
     "note": "The prime-order-group OPRF specification used by OPAQUE."
+  },
+  {
+    "label": "Time-memory trade-off attack with precomputed tables",
+    "citation": "P. Oechslin. Making a Faster Cryptanalytic Time-Memory Trade-Off. Advances in Cryptology – CRYPTO 2003, pp. 617–630, Springer, 2003.",
+    "doi": "10.1007/978-3-540-45146-4_36",
+    "catalogId": "CL16193",
+    "checkedUtc": "2026-12-23",
+    "note": "A faster form of the time-memory trade-off, in which an attacker spends the work once on tables and then inverts a one-way function with much less work per target; Attack 3 of Exhibit 4 shows why such a table does not carry over between OPAQUE users with different OPRF keys, and why none can be built before a key is stolen."
+  },
+  {
+    "label": "Offline and online guessing of real passwords",
+    "citation": "J. Bonneau. The Science of Guessing: Analyzing an Anonymized Corpus of 70 Million Passwords. 2012 IEEE Symposium on Security and Privacy, pp. 538–552, IEEE, 2012.",
+    "doi": "10.1109/sp.2012.49",
+    "catalogId": "CL18470",
+    "checkedUtc": "2026-12-23",
+    "note": "Measures the guessing difficulty of almost 70 million Yahoo! passwords and estimates fewer than 10 bits of security against an online trawling attack and about 20 bits against an optimal offline dictionary attack; the Challenge plays both cases on a list of 50 equally likely words rather than real users’ choices: an offline dictionary attack with the stolen OPRF key, and without it a single guess, like one online login attempt."
+  },
+  {
+    "label": "Cache-timing password recovery from SRP implementations",
+    "citation": "D. De Almeida Braga, P.-A. Fouque, M. Sabt. PARASITE: PAssword Recovery Attack against Srp Implementations in ThE wild. Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security (CCS ’21), pp. 2497–2512, ACM, 2021.",
+    "doi": "10.1145/3460120.3484563",
+    "catalogId": "CL3089",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that the SRP code in OpenSSL calls a non-constant-time modular exponentiation that leaks information about the password to a single Flush+Reload cache-timing trace, enough to run an offline dictionary attack; SRP is the password protocol that Exhibit 5 lists for 1Password, and the attack shows how an implementation, not the protocol, can give an attacker the offline guesses of Exhibit 4."
   },
   {
     "label": "HKDF for the teaching KEM–DEM wrapper",

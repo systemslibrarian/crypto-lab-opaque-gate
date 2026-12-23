@@ -73,13 +73,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-webauthn](https://systemslibrarian.github.io/crypto-lab-webauthn/) — FIDO2 passkeys, the passwordless alternative to password-based aPAKE.
-- [crypto-lab-x3dh-wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) — X25519 asynchronous key agreement from the Signal protocol.
-- [crypto-lab-psi-gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/) — also built on an OPRF (DH-PSI) for private contact discovery.
-- [crypto-lab-noise-pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) — X25519 handshake patterns and key exchange.
-
 ## Stack
 
 - **Vite** + TypeScript (strict mode)
@@ -369,11 +362,28 @@ the password to the server; this teaching app simulates both sides in one browse
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original OPAQUE paper.** S. Jarecki, H. Krawczyk, J. Xu. OPAQUE: An Asymmetric PAKE Protocol Secure Against Pre-computation Attacks. Advances in Cryptology – EUROCRYPT 2018, pp. 456–486, Springer, 2018. [doi:10.1007/978-3-319-78372-7_15](https://doi.org/10.1007/978-3-319-78372-7_15). The paper behind RFC 9807: it introduces OPAQUE as an asymmetric PAKE secure against pre-computation attacks, the property that Exhibit 1 describes and Attack 3 of Exhibit 4 tests with the per-user OPRF key.
 - **OPAQUE specification.** D. Bourdrez, H. Krawczyk, K. Lewi, C. A. Wood. The OPAQUE Augmented Password-Authenticated Key Exchange (aPAKE) Protocol. RFC 9807, 2025. [doi:10.17487/RFC9807](https://doi.org/10.17487/RFC9807). The defining protocol specification for the augmented password-authenticated key exchange.
 - **OPRF primitive.** A. Davidson, A. Faz-Hernandez, N. Sullivan, C. A. Wood. Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups. RFC 9497, 2023. [doi:10.17487/RFC9497](https://doi.org/10.17487/RFC9497). The prime-order-group OPRF specification used by OPAQUE.
+- **Time-memory trade-off attack with precomputed tables.** P. Oechslin. Making a Faster Cryptanalytic Time-Memory Trade-Off. Advances in Cryptology – CRYPTO 2003, pp. 617–630, Springer, 2003. [doi:10.1007/978-3-540-45146-4_36](https://doi.org/10.1007/978-3-540-45146-4_36). A faster form of the time-memory trade-off, in which an attacker spends the work once on tables and then inverts a one-way function with much less work per target; Attack 3 of Exhibit 4 shows why such a table does not carry over between OPAQUE users with different OPRF keys, and why none can be built before a key is stolen.
+- **Offline and online guessing of real passwords.** J. Bonneau. The Science of Guessing: Analyzing an Anonymized Corpus of 70 Million Passwords. 2012 IEEE Symposium on Security and Privacy, pp. 538–552, IEEE, 2012. [doi:10.1109/sp.2012.49](https://doi.org/10.1109/sp.2012.49). Measures the guessing difficulty of almost 70 million Yahoo! passwords and estimates fewer than 10 bits of security against an online trawling attack and about 20 bits against an optimal offline dictionary attack; the Challenge plays both cases on a list of 50 equally likely words rather than real users’ choices: an offline dictionary attack with the stolen OPRF key, and without it a single guess, like one online login attempt.
+- **Cache-timing password recovery from SRP implementations.** D. De Almeida Braga, P.-A. Fouque, M. Sabt. PARASITE: PAssword Recovery Attack against Srp Implementations in ThE wild. Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security (CCS ’21), pp. 2497–2512, ACM, 2021. [doi:10.1145/3460120.3484563](https://doi.org/10.1145/3460120.3484563). Shows that the SRP code in OpenSSL calls a non-constant-time modular exponentiation that leaks information about the password to a single Flush+Reload cache-timing trace, enough to run an offline dictionary attack; SRP is the password protocol that Exhibit 5 lists for 1Password, and the attack shows how an implementation, not the protocol, can give an attacker the offline guesses of Exhibit 4.
 - **HKDF for the teaching KEM–DEM wrapper.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand KDF specification for the OPAQUE key schedule. RFC 9807 separately defines the exact labels, contexts and protocol composition used around it.
 - **HMAC authentication construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The HMAC construction underlying envelope authentication and keyed authentication calculations. The OPAQUE profile chooses its hash and encodings; the historical examples in this RFC do not replace that profile.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+The page and this list share `src/reading.json`, and Related demos below comes from `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [WebAuthn](https://systemslibrarian.github.io/crypto-lab-webauthn/)
+- [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/)
+- [PSI Gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/)
+- [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/)
+
+<!-- END GENERATED RELATED DEMOS -->
