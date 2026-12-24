@@ -273,7 +273,7 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 The built output is in `dist/` — ready to deploy to GitHub Pages.
 
 - **36 unit tests**, 13 of them for the Challenge.
-- **17 tests for the Python kit**, which has its own separate Python version of the OPRF and of the
+- **24 tests for the Python kit**, which has its own separate Python version of the OPRF and of the
   record.
 - **23 browser tests**. They run real Python in the page, and they check the panel after a finished
   run and after an error for accessibility problems.
