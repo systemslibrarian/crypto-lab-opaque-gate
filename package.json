@@ -21,7 +21,7 @@
     "@types/node": "^26.6.12",
     "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "typescript": "^7.1.2",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "repository": {
@@ -30,7 +30,7 @@
   },
   "homepage": "https://systemslibrarian.github.io/crypto-lab-opaque-gate/",
   "dependencies": {
-    "@noble/curves": "^2.5.1",
+    "@noble/curves": "^2.5.2",
     "@noble/hashes": "^2.3.0"
   }
 }
